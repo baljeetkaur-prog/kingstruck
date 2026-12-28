@@ -32,22 +32,19 @@ const kaushan = Kaushan_Script({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-
-  const seo: any =
-    await getSeo("home");
+  const seo: any = await getSeo("home");
 
   return {
-    title:
-      seo?.metaTitle ||
-      "Kings Truck Center",
+    title: seo?.metaTitle || "Kings Truck Center",
 
-    description:
-      seo?.metaDescription || "",
+    description: seo?.metaDescription || "",
 
-    keywords:
-      seo?.metaKeywords || "",
+    keywords: seo?.metaKeywords || "",
+
+    verification: {
+      google: "xTB9q2cF2MiPCx0PqKo8q97I6D1Qe7P__eEWfTbaQuE",
+    },
   };
-
 }
 
 export const viewport = {
