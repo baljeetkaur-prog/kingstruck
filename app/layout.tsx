@@ -1,6 +1,7 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
-
+import Script from "next/script";
 
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -36,11 +37,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     title: seo?.metaTitle || "Kings Truck Center",
-
     description: seo?.metaDescription || "",
-
     keywords: seo?.metaKeywords || "",
-
     verification: {
       google: "xTB9q2cF2MiPCx0PqKo8q97I6D1Qe7P__eEWfTbaQuE",
     },
@@ -77,8 +75,22 @@ export default function RootLayout({
           }}
         />
 
-        {/* ✅ THIS controls admin vs public UI */}
+        {/* Admin vs public UI */}
         <ConditionalLayout>{children}</ConditionalLayout>
+
+        {/* Google Tag Manager */}
+        <Script
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-NJL3KS9M"
+          strategy="afterInteractive"
+        />
+
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){window.dataLayer.push(arguments);}
+            gtag('js', new Date());
+          `}
+        </Script>
       </body>
     </html>
   );
